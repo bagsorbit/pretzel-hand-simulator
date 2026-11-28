@@ -55,7 +55,7 @@ to load three.js). Pick a pattern, then:
   - − 3 + (by the arrows): every digit one lower or higher, which always gives a siteswap that
     works. Taking a ball away stops before a throw would become a 0.
   A tool that can't be used on the current pattern is greyed out, with the reason as its
-  tip. A pattern juggled at the sides (forwards sebs, Mike's mess) stays at the sides. If the
+  tip. A pattern juggled at the sides (the sebs, Mike's mess) stays at the sides. If the
   result is in the list, its name is shown. `tests/transforms.js` checks the tools against
   the pairs published in the article, and that every pattern comes back to itself after
   reversing twice, flipping twice, cycling right round, and a ball on and off.
@@ -64,7 +64,7 @@ The list has every pattern in the article: all of Appendix A (with the confirmed
 fixed), the main article's sebs and siteswap patterns, Appendix B, and Appendix C's
 butterfly loop Rubenstein's Revenges. The menu is in the author's order (2026-11-25):
 mills messes (3:3), hectic messes, side plane messes (the eight sebs of the mills family, each
-named as its front mess with any everyday sebs name in brackets: Mills mess (Forwards sebs),
+named as its front mess with any everyday sebs name in brackets: Flipped flos mess (Forwards sebs),
 TR mills mess (Weave), TR flipped flos mess (Backwards sebs); the hectic messes at the sides
 are left out of the menu and reached with the Side plane button; 2026-11-26), Rubenstein's Revenges, Mike's messes (added
 2026-11-25: Mike's mess, moved from Appendix B, the 4 ball 228 one, and the flipped
@@ -194,7 +194,7 @@ are listed once each, their mirror images being a press of Mirror away; the arti
   hands throw on the left) is moved sideways as a whole, so it sits in front of the
   middle of the body (`centreKeys`).
 
-Not in yet: multiplexes (the article's two, [32T] forwards sebs and 24[54] flos, are left
+Not in yet: multiplexes (the article's two, [32T] the side plane mills mess and 24[54] flos, are left
 out of the list; typed in, they show a message) and empty hands. First tries,
 to be corrected by eye: `-` direction changes (the butterfly messes: the directions
 listed before the slash apply throw by throw), `I` columns (thrown and caught straight up: right,
@@ -271,7 +271,7 @@ each half starts with a throw from just under the crossed arm's elbow, and hands
 between sides. Each path point also says how far that arm is reaching across, which sets
 where its elbow points (`pole`, `poleFar`). Elbows never point up.
 
-Forwards sebs mess (the mills mess at the sides) follows a path too (`PATHS.forwardsSebs`).
+The mills mess at the sides follows a path too (`PATHS.forwardsSebs`).
 There is no footage of it, so it is built from its own letters and the author's description,
 on the same lines as backwards sebs, with the same heights, elbows and turn: each half's three
 balls are thrown at the back of that side and caught in front, so they travel forwards (about
@@ -297,23 +297,23 @@ caught a beat later, so with the 3-ball path some balls would land after the bod
 turned to the other side and fly across (with 4 balls the third of each side, with 5 the
 second and third). The 4 and 5 ball paths move those catches so each side's three balls
 are caught on that side, travelling forwards (or backwards), found by the same kind of
-search, which also keeps forwards sebs's first and third throws where the author put them.
-Their catches overlap the other side's throws, so the body turns less in forwards sebs
+search, which also keeps the side plane mills mess's first and third throws where the author put them.
+Their catches overlap the other side's throws, so the body turns less in the side plane mills mess
 (25° with 4 balls, 20° with 5) and on a later beat in backwards sebs. With more balls the
 beat is quicker, so the hands move faster.
 
 More of the mills family at the sides (3 balls; the author, 2026-11-25: each named after its
 front pattern with "sebs" before "mess": flipped flos sebs mess). Time reverse keeps each hand's own moves, so a time
 reversed sebs is its path played backwards (t becomes 0.8 - t, which turns each throw into a
-catch with the same holds): TR mills sebs mess, the author's Weave (`weaveSebs`, from forwards
-sebs) and flipped flos sebs mess (`flippedFlosSebs`, from backwards sebs), each then searched
+catch with the same holds): TR mills sebs mess, the author's Weave (`weaveSebs`, from the side plane
+mills mess) and flipped flos sebs mess (`flippedFlosSebs`, from backwards sebs), each then searched
 smooth and clear. Flipping swaps which arm goes over at every crossing, which no replay or
 mirror gives (every pattern in the family is its own mirror image), and searches from the
 existing paths only found ways of not crossing the arms, so the flipped, TR flipped, flos
 and TR flos sebs messes wait for the author's description of their crossed throws.
 Every sebs search now also keeps each side's three balls in one plane: each ball's flight,
 seen from above, close to one line for that side (the author: "we're trying to get that three
-ball arc as much as possible on one plane"); the 4-ball forwards sebs was redone this way. Elbows follow one path back, without going
+ball arc as much as possible on one plane"); the 4-ball the side plane mills mess was redone this way. Elbows follow one path back, without going
 out and in again on the way (the author): flipped flos sebs mess's search scores that too, and backwards sebs
 (3, 4 and 5 balls) was smoothed the same way, staying close to the filmed path.
 
@@ -342,19 +342,50 @@ the paths). A new side plane pattern has to pass every one before it is shown.
    sebs mess; the author, 2026-11-26).
 6. The hand is in front of its elbow at every catch (no reverse-hand catches; move the elbow
    back instead).
-7. Elbows follow one path back and forth, never out and in again on the way.
-8. Both sides are the same (the right side mirrors the left).
-9. No part of one arm goes through the other: forearms, hands and upper arms (a 1 cm brush is
-   allowed).
-10. The arm on top where the arms cross is the one the letters say.
-11. The arms really cross where the letters say they are crossed (the forearms come together; a
-    path that keeps them apart to dodge rule 10 fails).
-12. Hands, forearms and elbows stay out of the body.
-13. Balls never collide or pass through an arm.
-14. Every hand position can be reached.
+7. Each side's arc reaches back: in a forwards pattern the first throw of each side, the one
+   made right after the turn (Ru and Lu in the side plane mills mess), starts at least level with the middle of
+   the body side to side; in a backwards pattern each side's back-most catch is at least that far
+   back; ideally a little behind it (the author, 2026-11-26 and 2026-11-27). The later throws of a
+   side follow the arc, so the third throw can be further forward (out by the left shoulder in
+   the side plane mills mess, from the author's footage).
+8. No throw or catch below 95 cm, and each side's balls are alike in height: peaks within
+   10 cm of each other, catches within 15 cm, throws within 16 cm (the author, 2026-11-26: a
+   Weave catch at 80 cm; limits set so the approved forwards and backwards sebs pass).
+9. A hand carries each ball fairly directly from its catch to its next throw: seen from above,
+   at most 15 cm further than a straight line, with no detour forward and back (the author,
+   2026-11-27: a search had added one to the side plane mills mess).
+10. Elbows follow one path back and forth, never out and in again on the way.
+11. Both sides are the same (the right side mirrors the left).
+12. No part of one arm goes through the other: forearms, hands and upper arms (a 1 cm brush is
+    allowed).
+13. The arm on top where the arms cross is the one the letters say.
+14. The arms really cross where the letters say they are crossed (the forearms come together; a
+    path that keeps them apart to dodge rule 13 fails).
+15. Hands, forearms and elbows stay out of the body.
+16. Balls never collide or pass through an arm.
+17. Every hand position can be reached.
+18. During each side's throws the body turns at least 38 degrees towards that side, as far as
+    the approved backwards sebs swings (1 degree allowed). It may hold there, as the side plane
+    mills mess does at about 45 degrees each way, or swing through (the author, 2026-11-27).
+19. Between a catch and its next throw the hand dips once and rises into the throw, never up and
+    then down again (14 cm allowed, so the approved backwards sebs and Flos mess pass; raised from 8 cm by the author 2026-11-27). The author,
+    2026-11-27: in the side plane mills mess the hand went up and down after the Lu catch, lifted so the
+    forearms would meet where the letters cross them (rule 14); the crossing has to come from
+    the arms, not from a hop in the carry.
+20. The first throw peaks on the side its slash gives: / on the juggler's right, \ on his left
+    (the notation; added 2026-11-28 after a search found a Weave that passed every other rule
+    with each half on the wrong side).
+21. No throw or catch is made too high: the hand at most 120 cm up, 18 cm below the shoulder
+    (the author, 2026-11-28: throws and catches almost at shoulder height aren't realistic, and
+    the side plane Flipped mess, up to 125, is too high; this applies to backwards sebs and Flos
+    mess too).
+22. Between throws and catches the hand never goes above 127 cm, about as high as the footage
+    shows hands while the arms are crossed (the author, 2026-11-28, after the pivot's hands rose
+    near shoulder height between its catches and throws; rule 21 keeps the throws and catches
+    themselves at 120).
 
-For forwards sebs, also the author's first and third throws (see above). Every side plane path was searched again with all the rules on 2026-11-26 (the upper arm
-rule was new), and all of them pass. Wishes, not yet rules:
+For the side plane mills mess, also the author's first and third throws (see above). Not every side plane
+path passes yet: `tests/side.js` lists what each one still breaks. Wishes, not yet rules:
 a bigger turn and a longer arc where the pattern allows (the flipped sebs mess turns about 48
 degrees with arcs of about 34 cm).
 
@@ -390,7 +421,7 @@ is made with the hand in front of its elbow (a hand pointing back is a special r
 catch, so the elbow moves back instead: the paths may tuck it, `poleTuck`), and from above
 each side's three balls follow one arc, thrown from about one spot and caught at about one spot
 (within about 5 cm), so the three-ball arc is clear; the Weave (3, 4 and 5 balls), 4 and 5 ball
-backwards sebs and 5 ball forwards sebs were searched again with them. With more balls, arcs that would meet lean a little forward or back; on a
+backwards sebs and the 5 ball side plane mills mess were searched again with them. With more balls, arcs that would meet lean a little forward or back; on a
 side plane path the left side's leans are copied onto the right, so both sides look the same
 (the author liked the left side of the 5 ball backwards sebs; the right had come out different). The mouse switch shows both its states, Move (drag to turn the view) and Scrub
 (drag through time), with the one in use in yellow.
@@ -403,6 +434,24 @@ Open questions: since the footage changes (2026-11-22) the TR
 mills messes have a forearm sloping down just over the 10% limit. The hectic flos
 messes clear now, but work above the heights measured in the footage, and their
 hands jolt more than the limit (about 18k).
+
+### Pivot rules
+
+For pivots (in the Turns and pivots section: Pivot 3:1:1:3:1:1, BL FL FR BR FR FL,
+back groups sebs with the body turned about 90 degrees, single throws in front). `tests/pivot.js`
+checks them, the same way `tests/side.js` checks the side plane rules. A pivot keeps these
+side plane rules: 11 (both halves mirror each other), 12 to 17 (arms clear, the right arm on
+top, arms really crossing, nothing in the body, balls clear, reach), 21 and 22 (heights). And
+its own:
+
+P1. Each front throw is made in its own quarter in front of the body: FL left of the middle,
+    FR right of it, at least 15 cm in front. Where it is caught does not matter (the author,
+    2026-11-28: FL and FR are where the ball is thrown).
+P2. Seen by the juggler, FL throws go clockwise (over towards his right) and FR throws
+    anticlockwise (over towards his left), each at least 12 cm across (the author, 2026-11-28).
+P3. All the front throws fly in one plane in front: every front throw and catch within 4 cm of
+    the same depth (the author, 2026-11-28, after the two front throws of each half flew in
+    parallel planes about 38 cm apart).
 
 ## Footage
 

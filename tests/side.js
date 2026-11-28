@@ -15,6 +15,9 @@ var RULES = [
   ['arc',     'Each side\'s three balls follow one arc from above: throw spots within 6 cm of each other, catch spots likewise'],
   ['outside', 'No throw, catch or ball\'s flight goes between an arm and the body'],
   ['forward', 'The hand is in front of its elbow at every catch (no reverse-hand catches)'],
+  ['back',    'Each side\'s arc reaches back to at least the middle of the body side to side (ideally a little behind it): in a forwards pattern the first throw of each side (the one right after the turn) starts at or behind the body\'s centre line, in a backwards pattern each side\'s back-most catch is at or behind it (1 cm allowed)'],
+  ['height',  'No throw or catch below 95 cm, and each side\'s balls are alike in height: peaks within 10 cm, catches within 15 cm, throws within 16 cm'],
+  ['carry',   'A hand carries each ball fairly directly from its catch to its next throw: no detour forward, back or out (seen from above, at most 15 cm further than straight)'],
   ['elbows',  'Elbows follow one path back and forth, never out and in again on the way'],
   ['mirror',  'Both sides are the same: every ball\'s flight mirrors its partner\'s on the other side'],
   ['arms',    'No part of one arm goes through the other: forearms, hands and upper arms all clear (1 cm brush allowed)'],
@@ -22,7 +25,12 @@ var RULES = [
   ['cross',   'The arms really cross where the letters say they are crossed: the forearms come together, not kept apart'],
   ['body',    'Hands, forearms and elbows stay out of the body'],
   ['balls',   'Balls never collide, or pass through an arm'],
-  ['reach',   'Every hand position can be reached']
+  ['reach',   'Every hand position can be reached'],
+  ['turn',    'During each side\'s throws the body turns at least 38 degrees towards that side (as far as the approved backwards sebs; 1 degree allowed); it may hold there or swing through'],
+  ['lift',    'Between a catch and its next throw the hand dips once and rises into the throw: never up and then down again (14 cm allowed)'],
+  ['slash',   'The first throw peaks on the side the slash says: / on the juggler\'s right, \\ on his left (the notation)'],
+  ['high',    'No throw or catch is made too high: the hand at most 120 cm up, 18 cm below the shoulder'],
+  ['ceiling', 'Between throws and catches the hand never goes above 127 cm (as high as the footage shows hands while crossed)']
 ];
 
 function yawUn(p) { var y = p.yaw || 0, c = Math.cos(-y), s = Math.sin(-y); return function (q) { return [q[0] * c + q[2] * s, q[1], -q[0] * s + q[2] * c]; }; }
@@ -79,6 +87,26 @@ function flightBetween(m) {
   }
   return out;
 }
+// from each catch to the same hand's next throw: how much further the hand goes, seen from above, than straight
+function carryExtra(m) {
+  var out = [];
+  for (var j = 0; j < m.period; j++) {
+    var kc = j + m.digit(j) - 2, tc = m.catchTime(kc), h = kc % 2, tn = kc + 2;   // (that hand's next throw)
+    if (tn < tc) tn += m.period;
+    var len = 0, prev = null, first = null, last = null, ys = [];
+    for (var t = tc; t <= tn + 1e-9; t += 0.05) {
+      var p = m.at(t), q = yawUn(p)(p.hands[h]);
+      if (prev) len += Math.hypot(q[0] - prev[0], q[2] - prev[2]);
+      if (!first) first = q; prev = q; last = q; ys.push(q[1]);
+    }
+    // (lift: how far the hand goes up and then down again on the way, the smaller of the two)
+    var lift = 0, lo = 1e9, loAfter = [], mn = 1e9;
+    for (var i2 = ys.length - 1; i2 >= 0; i2--) { mn = Math.min(mn, ys[i2]); loAfter[i2] = mn; }
+    ys.forEach(function (y, i3) { lo = Math.min(lo, y); lift = Math.max(lift, Math.min(y - lo, y - loAfter[i3])); });
+    out.push({ tc: tc % m.period, extra: len - Math.hypot(last[0] - first[0], last[2] - first[2]), lift: lift });
+  }
+  return out;
+}
 function checkSide(src, outsideDir) {
   var m = PH.build(src), fails = [], r = measure({ src: src, name: src }, 60);
   var sides = sidesOf(m), dir = outsideDir;
@@ -98,6 +126,41 @@ function checkSide(src, outsideDir) {
     if (Math.sqrt(st) > 6) fails.push(['arc', 'side ' + g + ' throws spread ' + Math.sqrt(st).toFixed(1) + ' cm']);
     if (Math.sqrt(sc) > 6) fails.push(['arc', 'side ' + g + ' catches spread ' + Math.sqrt(sc).toFixed(1) + ' cm']);
   });
+  // back (the author, 2026-11-27): forwards, the first throw of each side, made right after the
+  // turn (Ru, Lu in the side plane mills mess), starts at or behind the body's centre line; backwards, each
+  // side's back-most catch is at or behind it. Body frame.
+  Object.keys(sides).forEach(function (g) {
+    if (dir > 0) {
+      var q = sides[g][0], pz = m.at(q.j), z = yawUn(pz)(pz.hands[q.j % 2])[2];
+      if (z > 1) fails.push(['back', 'ball ' + q.j + ', the first throw of side ' + g + ', is thrown ' + z.toFixed(0) + ' cm in front of the middle of the body']);
+    } else {
+      var back = 1e9;
+      sides[g].forEach(function (q) { var pb = m.at(m.catchTime(q.kc)); back = Math.min(back, yawUn(pb)(pb.hands[q.kc % 2])[2]); });
+      if (back > 1) fails.push(['back', 'side ' + g + ' is only caught back to ' + back.toFixed(0) + ' cm in front of the middle of the body']);
+    }
+  });
+  // turn (the author, 2026-11-27): at some throw of each side the body is turned at least 38 degrees
+  // towards that side, as far as the approved backwards sebs swings; holding still is no longer required
+  Object.keys(sides).forEach(function (g) {
+    var sx = 0; sides[g].forEach(function (q) { sx += q.A[0] + q.B[0]; }); var s = sx >= 0 ? 1 : -1;
+    var most = Math.max.apply(null, sides[g].map(function (q) { return s * m.at(q.j).yaw * 180 / Math.PI; }));
+    if (most < 37) fails.push(['turn', 'the body only turns ' + Math.round(most) + ' degrees towards side ' + g + ' during its throws']);
+  });
+  // heights: no low throws or catches; each side's balls alike
+  Object.keys(sides).forEach(function (g) {
+    var tys = [], cys = [], pks = [];
+    sides[g].forEach(function (q) {
+      var t1 = m.catchTime(q.kc); if (t1 < q.j) t1 += m.period; var pk = 0;
+      for (var t = q.j; t <= t1; t += 0.05) m.at(t).balls.forEach(function (bb) { if (bb.fly && bb.t0 === q.j) pk = Math.max(pk, bb.pos[1]); });
+      tys.push(q.A[1]); cys.push(q.B[1]); pks.push(pk);
+      if (q.A[1] < 95) fails.push(['height', 'ball ' + q.j + ' is thrown at ' + Math.round(q.A[1]) + ' cm']);
+      if (q.B[1] < 95) fails.push(['height', 'ball ' + q.j + ' is caught at ' + Math.round(q.B[1]) + ' cm']);
+    });
+    function spread(a) { return Math.max.apply(null, a) - Math.min.apply(null, a); }
+    if (spread(pks) > 10) fails.push(['height', 'side ' + g + ' peaks differ by ' + spread(pks).toFixed(0) + ' cm']);
+    if (spread(cys) > 15) fails.push(['height', 'side ' + g + ' catches differ by ' + spread(cys).toFixed(0) + ' cm']);
+    if (spread(tys) > 16) fails.push(['height', 'side ' + g + ' throws differ by ' + spread(tys).toFixed(0) + ' cm']);
+  });
   // crossed throws outside the other arm's elbow; hands in front of the elbows at catches
   var NT = m.parsed.tokens.length;
   for (var j = 0; j < m.period; j++) {
@@ -114,6 +177,8 @@ function checkSide(src, outsideDir) {
     if (Ec[2] - Hc[2] > 0) fails.push(['forward', 'the catch at beat ' + tc.toFixed(1) + ' has the hand ' + (Ec[2] - Hc[2]).toFixed(0) + ' cm behind its elbow']);
   }
   flightBetween(m).forEach(function (fb) { fails.push(['outside', 'ball ' + fb.j + '\'s flight goes between an arm and the body (beat ' + fb.at.toFixed(1) + ', the arm ' + fb.worst.toFixed(0) + ' cm further out)']); });
+  carryExtra(m).forEach(function (c) { if (c.extra > 15) fails.push(['carry', 'the hand carrying the ball caught at beat ' + c.tc.toFixed(1) + ' goes ' + c.extra.toFixed(0) + ' cm further than straight to its next throw']); });
+  carryExtra(m).forEach(function (c) { if (c.lift > 14) fails.push(['lift', 'after the catch at beat ' + c.tc.toFixed(1) + ' the hand goes up and down again by ' + c.lift.toFixed(0) + ' cm before its next throw']); });
   // elbows: one path (no extra side-to-side travel beyond two swings a cycle)
   var NS = m.period * 16, xs = [[], []];
   for (var i = 0; i < NS; i++) { var pe = m.at(i / 16), ue = yawUn(pe); xs[0].push(ue(pe.elbows[0])[0]); xs[1].push(ue(pe.elbows[1])[0]); }
@@ -151,9 +216,24 @@ function checkSide(src, outsideDir) {
   if (r.minBB < 0) fails.push(['balls', 'balls collide']);
   if (r.minBall < -G.graze) fails.push(['balls', 'a ball goes ' + (-r.minBall).toFixed(1) + ' cm through an arm']);
   if (r.maxReach > 0.995) fails.push(['reach', 'an arm can\'t reach']);
+  // high (the author, 2026-11-28): throws and catches near shoulder height aren't realistic
+  for (var jh = 0; jh < m.period; jh++) {
+    var kh = jh + m.digit(jh) - 2, tch = m.catchTime(kh), yt = m.at(jh).hands[jh % 2][1], yc = m.at(tch).hands[kh % 2][1];
+    if (yt > 120) fails.push(['high', 'throw ' + jh + ' is made ' + yt.toFixed(0) + ' cm up']);
+    if (yc > 120) fails.push(['high', 'the catch at beat ' + tch.toFixed(1) + ' is made ' + yc.toFixed(0) + ' cm up']);
+  }
+  // top (the author, 2026-11-28): the hand never above 127 cm at any moment (rule 21 keeps throws and catches at 120)
+  var tops = [0, 0], topAt = [0, 0];
+  for (var tq = 0; tq < m.period; tq += 0.05) { var pq = m.at(tq); for (var hq = 0; hq < 2; hq++) if (pq.hands[hq][1] > tops[hq]) { tops[hq] = pq.hands[hq][1]; topAt[hq] = tq; } }
+  for (var hq2 = 0; hq2 < 2; hq2++) if (tops[hq2] > 127) fails.push(['ceiling', 'the ' + (hq2 ? 'left' : 'right') + ' hand goes up to ' + tops[hq2].toFixed(0) + ' cm at beat ' + topAt[hq2].toFixed(1)]);
+  // slash (the notation): the first throw peaks on the side its slash gives, / right (x below 0), \ left
+  var want = /\//.test(src) ? -1 : 1, t1s = m.catchTime(m.digit(0) - 2); if (t1s < 0) t1s += m.period; var top = -1e9, tx = 0;
+  for (var ts = 0; ts <= t1s; ts += 0.02) m.at(ts).balls.forEach(function (bb) { if (bb.fly && bb.t0 === 0 && bb.pos[1] > top) { top = bb.pos[1]; tx = bb.pos[0]; } });
+  if (want * tx <= 0) fails.push(['slash', 'the first throw peaks on the ' + (tx < 0 ? 'right' : 'left') + ', but the slash puts it on the ' + (want < 0 ? 'right' : 'left')]);
   return fails;
 }
 
+if (!this.SIDE_FUNCS_ONLY) {   // (tests/pivot.js loads this file for checkSide and the rule list only)
 print('Side plane rules:');
 RULES.forEach(function (x, i) { print('  ' + (i + 1) + '. ' + x[1]); });
 print('');
@@ -172,3 +252,4 @@ PH.PATTERNS.forEach(function (pt) {
   });
 });
 print(bad ? bad + ' of ' + done + ' break a rule' : 'all ' + done + ' keep every rule');
+}

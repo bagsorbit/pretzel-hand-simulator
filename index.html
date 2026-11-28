@@ -97,6 +97,16 @@ body.controls-hidden .hideBtn svg { transform: rotate(180deg); }
 .strip.wrapped .ghost, .strip.wrapped .roundGap { display: none; }
 .arcs { position: absolute; left: 0; top: 0; width: 100%; height: 80px; pointer-events: none; overflow: hidden; }
 .strip.wrapped .arcs { display: none; }
+.strip.tight1 { gap: 3px; }
+.strip.tight1 .tok { padding: 1px 2px; gap: 1px; border-width: 2px; border-bottom-width: 5px; border-radius: 10px; }
+.strip.tight1 .l { min-width: 20px; font-size: 18px; line-height: 28px; border-radius: 7px; }
+.strip.tight1 .l.c { font-size: 16px; }
+.strip.tight1 .chip, .strip.tight1 .hold { font-size: 18px; } .strip.tight1 .sep { font-size: 20px; }
+.strip.tight2 { gap: 2px; }
+.strip.tight2 .tok { padding: 1px; gap: 0; border-width: 2px; border-bottom-width: 4px; border-radius: 8px; }
+.strip.tight2 .l { min-width: 15px; font-size: 15px; line-height: 23px; border-radius: 6px; }
+.strip.tight2 .l.c { font-size: 13px; }
+.strip.tight2 .chip, .strip.tight2 .hold { font-size: 15px; } .strip.tight2 .sep { font-size: 16px; }
 .arcs text { font: 700 15px inherit; font-family: inherit; fill: var(--ink); text-anchor: middle; }
 .arcs .arcDir { fill: #b5651d; }
 .strip, .controls, .tools, .msg, .info, h1 { flex-shrink: 0; }   /* the page scrolls instead of squashing these */
@@ -651,7 +661,7 @@ function showProblem(msg) {
     var f = PH.findPattern(s); return f ? f.name : null;
   }
   function frontOf(s) { var tw = sebsTwin(s); return tw && tw.on ? tw.to : s; }
-  function loadSrc(src, name, note, turn, keep) {
+  function loadSrc(src, name, note, turn, keep, spinKeys) {
     // Side plane is a switch like the others: the tools work on the pattern in front (wall
     // plane), and while it is on, whatever they give is shown at the sides if it can be (a
     // mess with a sebs shows its sebs; a cascade uses its side path). Choosing a pattern sets
@@ -664,17 +674,19 @@ function showProblem(msg) {
       else if (sideFor(front)) sp = sideFor(front);
       else sidePlane = false;   // (no side-plane version: back in front)
     }
-    if (shown !== src) { name = null; turn = undefined; }
+    if (shown !== src) { name = null; turn = undefined; spinKeys = undefined; }
     var asked = src; src = shown;
-    var m = PH.build(src, sp ? { turn: 45, path: sp } : turn ? { turn: turn } : undefined);
+    var bo = sp ? { turn: 45, path: sp } : turn ? { turn: turn } : undefined;
+    if (spinKeys !== undefined) { bo = bo || {}; bo.spinKeys = spinKeys; }   // (a turning pattern's turn, carried through the tools)
+    var m = PH.build(src, bo);
     if (!m.ok) { msg.innerHTML = '<span class="err">' + esc(m.error) + '</span>'; return false; }
     var idx = -1;
     PH.PATTERNS.forEach(function (pt, i) { if (pt.src === src) idx = i; });
     if (!name && idx >= 0) name = PH.PATTERNS[idx].name;   // (the article lists some patterns twice: use the one written exactly so)
-    if (!name) { var f = PH.findPattern(src); if (f) name = f.name; }
+    if (!name) { var f = PH.findPattern(src); if (f && !(spinKeys && !PH.spinKeysOf(f.src))) name = f.name; }   // (a turned pattern isn't named after one that stays still)
     var tn = sp ? (turn || 0) : (m.turn || 0);
-    current = { src: src, name: name || null, turn: tn };
-    if (!keep) { base = front === src ? { src: src, name: name || null, turn: tn } : { src: front, name: nameOf(front), turn: 0 }; mods = { mf: false, flip: false, mir: false, tr: false }; }
+    current = { src: src, name: name || null, turn: tn, spinKeys: spinKeys };
+    if (!keep) { base = front === src ? { src: src, name: name || null, turn: tn, spinKeys: PH.spinKeysOf(src) } : { src: front, name: nameOf(front), turn: 0, spinKeys: null }; mods = { mf: false, flip: false, mir: false, tr: false }; }
     var sb = document.getElementById('sideBtn'), canSide = !!twF || !!sideFor(front), onSide = sidePlane && (shown !== front || !!sp);
     sb.disabled = !canSide;
     sb.setAttribute('aria-pressed', onSide ? 'true' : 'false');
@@ -793,12 +805,17 @@ function showProblem(msg) {
     var r = withMods(base.src, mods);
     if (!r.ok) { msg.innerHTML = '<span class="err">' + esc(r.error) + '</span>'; return false; }
     if (!anyMod(mods)) return loadSrc(base.src, base.name, null, base.turn, true);
+    // (a turning pattern, the Full Turn 4:4: its turn goes through each tool too, played
+    // backwards for the time reverse, the other way round for the mirror image)
+    var spk;
+    if (base.spinKeys) { var sr = { ok: true, src: base.src, spinKeys: base.spinKeys }; MODS.forEach(function (x) { if (sr.ok && mods[x[0]]) sr = PH.spinThrough(sr.src, sr.spinKeys, x[0]); }); if (sr.ok) { r = sr; spk = sr.spinKeys; } }
     var f = PH.findPattern(r.src);
-    if (f && !f.turn !== !base.turn) f = null;   // (sebs has the mills letters: don't name a pattern at the sides after one in front, or the other way round)
+    if (f && !f.turn !== !base.turn) f = null;
+    if (f && !PH.spinKeysOf(f.src) !== !base.spinKeys) f = null;   // (nor a turning one after one that doesn't)   // (sebs has the mills letters: don't name a pattern at the sides after one in front, or the other way round)
     var on = MODS.filter(function (x) { return mods[x[0]]; }).map(function (x) { return x[0] === 'mf' ? (PH.family(r.src) || 'mills ↔ flos') + ' version' : x[3]; });
     on = on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on[on.length - 1] : on[0];
     var note = 'Showing the ' + esc(on) + ' of ' + esc(base.name || base.src) + (f ? '' : ', which is not in the list') + '.';
-    return f ? loadSrc(f.src, f.name, note, f.turn || base.turn, true) : loadSrc(r.src, null, note, base.turn, true);
+    return f ? loadSrc(f.src, f.name, note, f.turn || base.turn, true) : loadSrc(r.src, null, note, base.turn, true, spk);
   }
   [['famMills', 'mills'], ['famFlos', 'flos']].forEach(function (x) {
     document.getElementById(x[0]).addEventListener('click', function () {
@@ -823,7 +840,7 @@ function showProblem(msg) {
     var f = PH.findPattern(r.src);
     if (f && !f.turn !== !base.turn) f = null;
     var old = base;
-    base = { src: f ? f.src : r.src, name: f ? f.name : null, turn: f ? (f.turn || base.turn) : base.turn };
+    base = { src: f ? f.src : r.src, name: f ? f.name : null, turn: f ? (f.turn || base.turn) : base.turn, spinKeys: f ? PH.spinKeysOf(f.src) : null };
     if (!showMods()) base = old;
   }
   document.getElementById('cycBtn').addEventListener('click', function () { changeBase(PH.cycleSiteswap); });
@@ -859,13 +876,17 @@ function showProblem(msg) {
     arcPass = pass;
     while (arcSvg.firstChild) arcSvg.removeChild(arcSvg.firstChild);
     var N = tiles.length; if (!N) return;
-    // if one round doesn't fit on a line (a narrow phone), the tiles wrap and the lines go
-    strip.classList.remove('wrapped');
-    var chip = strip.querySelector('.chip'), bal = strip.querySelector('.chipBalance');
-    if (bal) bal.style.width = chip.getBoundingClientRect().width + 'px';
-    var sr = strip.getBoundingClientRect();
-    var realW = tiles[N - 1].getBoundingClientRect().right - chip.getBoundingClientRect().left;
-    if (realW > sr.width - 8) { strip.classList.add('wrapped'); return; }
+    // if one round doesn't fit on a line (a long pattern like the pivot, or a narrow phone), the
+    // letters get smaller, in two steps; only if it still doesn't fit do the tiles wrap and the lines go
+    strip.classList.remove('wrapped', 'tight1', 'tight2');
+    var chip = strip.querySelector('.chip'), bal = strip.querySelector('.chipBalance'), sr;
+    function fits() {
+      if (bal) bal.style.width = chip.getBoundingClientRect().width + 'px';
+      sr = strip.getBoundingClientRect();
+      return tiles[N - 1].getBoundingClientRect().right - chip.getBoundingClientRect().left <= sr.width - 8;
+    }
+    for (var tl = 1; !fits() && tl <= 2; tl++) strip.classList.add('tight' + tl);
+    if (!fits()) { strip.classList.remove('tight1', 'tight2'); strip.classList.add('wrapped'); return; }
     function cx(el) { var r = el.getBoundingClientRect(); return r.left + r.width / 2 - sr.left; }
     var PW = cx(rounds[1].tiles[0]) - cx(tiles[0]);   // one round along
     // each line runs from a throw (the capital letter) to the catch of that ball (the small
