@@ -177,6 +177,16 @@ are listed once each, their mirror images being a press of Mirror away; the arti
   forearm, the hand drifts on towards its catch, so it never stops at the top
   (`orbitXa`).
 
+- 12345 messes (draft, 2026-11-28; the letters are Claude's, for the author to judge): the
+  mills mess family on siteswap 12345, each half a mills mess half with a 5 and a 1 added
+  (`Ru Ul L U(u)l Ll.`, written from the 3 as `34512`). Flipped and time reversed by the
+  tools; the flos versions by Appendix C worked by hand, since the Mills/Flos switch does not
+  take 1s yet.
+
+- Continuously Hectic (`o/ Lr Rl Lr : Rl Lr Rl`, the author, 2026-11-28): a change-over on
+  every throw, so the arms never uncross. A mess half has three throws and must end with the
+  other arm on top, so it can hold one change-over (the hectic mess) or three, never two.
+
 - Hectic flos messes (the arms change over between one hand's catch and the other
   hand's throw, as in `Ul Ru`): as the author juggles it, the hand about to throw
   moves diagonally back towards the body and round the other forearm, the same move
@@ -224,10 +234,11 @@ The half shower is one hand throwing outside and the other inside (the author,
 2026-11-25). Both are kept to 3 balls (`fixedBalls`): a half
 shower with 4 is a different siteswap, and tennis doesn't work with 4.
 
-Two hectic Rubenstein's (2026-11-25) keep the 2 2 3 double loop and add change-overs, where a
-hand throws on one side of the other forearm and catches on the other, as in the hectic mills
-mess: one with the change-overs on the two 3s (`Lr Rl`), one with a change-over on the 5
-(`Rl`). Each is two letters from the Rubenstein's Revenge.
+The Hectic Rubenstein's Revenge (`22335 o\ Ru. Ul. Lu Ur Rl : Lu. Ur. Ru Ul Lr`, the author,
+2026-11-28) keeps the 2 2 3 double loop and adds one change-over on the 5 (`Rl`), where a hand
+throws on one side of the other forearm and catches on the other, as in the hectic mills mess.
+It is two letters from the Rubenstein's Revenge. The Double hectic Rubenstein's Revenge
+(`22335 o/ Ru. Ul. Lr Rl Ll : Lu. Ur. Rl Lr Rr`) has a change-over on each 3 (`Lr Rl`) instead.
 
 Continuous under-arm throws (`Lu : Ru`) and catches (`Ul : Ur`): the hand going under does
 nearly all the moving (the author, 2026-11-25). For a throw, the arm on top waits near its
