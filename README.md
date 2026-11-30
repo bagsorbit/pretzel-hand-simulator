@@ -183,6 +183,12 @@ are listed once each, their mirror images being a press of Mirror away; the arti
   tools; the flos versions by Appendix C worked by hand, since the Mills/Flos switch does not
   take 1s yet.
 
+- 4512 messes (draft, 2026-11-29; the letters are Claude's, for the author to judge): the
+  same eight on siteswap 4512, each half the 45123 mills mess with shower's half without its 3
+  (`Ru U U(u)l Ll.`). Named as the Mills/Flos switch pairs them: the mills mess goes to the
+  flipped flos mess, a flos mess whose first crossing is `l` (the 12345 flos pair was the
+  other way round until 2026-11-29).
+
 - Continuously Hectic (`o/ Lr Rl Lr : Rl Lr Rl`, the author, 2026-11-28): a change-over on
   every throw, so the arms never uncross. A mess half has three throws and must end with the
   other arm on top, so it can hold one change-over (the hectic mess) or three, never two.
