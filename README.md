@@ -234,7 +234,7 @@ The half shower is one hand throwing outside and the other inside (the author,
 2026-11-25). Both are kept to 3 balls (`fixedBalls`): a half
 shower with 4 is a different siteswap, and tennis doesn't work with 4.
 
-The Hectic Rubenstein's Revenge (`22335 o\ Ru. Ul. Lu Ur Rl : Lu. Ur. Ru Ul Lr`, the author,
+The Hectic Rubenstein's Revenge (`22335 o/ Ru. Ul. Lu Ur Rl : Lu. Ur. Ru Ul Lr`, the author,
 2026-11-28) keeps the 2 2 3 double loop and adds one change-over on the 5 (`Rl`), where a hand
 throws on one side of the other forearm and catches on the other, as in the hectic mills mess.
 It is two letters from the Rubenstein's Revenge. The Double hectic Rubenstein's Revenge
